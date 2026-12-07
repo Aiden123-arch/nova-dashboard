@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>Nova — Business Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Nova home"><span class="brand-mark">N</span><span>NOVA<span class="brand-muted">/OS</span></span></a>
+      <div class="workspace"><div class="workspace-avatar">S</div><div><b>Studio North</b><small>Free workspace</small></div><span class="chevron">⌄</span></div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-link active" data-page="overview"><span>▦</span> Overview</button>
+        <button class="nav-link" data-page="analytics"><span>⌁</span> Analytics</button>
+        <button class="nav-link" data-page="customers"><span>♙</span> Customers <em id="customerNavCount">0</em></button>
+        <button class="nav-link" data-page="orders"><span>▤</span> Orders</button>
+      </nav>
+      <div class="nav-label nav-label-spaced">MANAGE</div>
+      <nav class="nav">
+        <button class="nav-link" data-page="products"><span>◇</span> Products</button>
+        <button class="nav-link" data-page="reports"><span>▧</span> Reports</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="upgrade-card"><div class="upgrade-icon">✦</div><b>Unlock your potential</b><p>Get deeper insights and more room to grow.</p><button id="upgradeBtn">Explore plans <span>↗</span></button></div>
+        <button class="nav-link" data-page="settings"><span>⚙</span> Settings</button>
+        <div class="profile"><div class="profile-avatar">AM</div><div><b>Alex Morgan</b><small>Admin account</small></div><span class="more">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumbs"><span>Workspace</span><i>/</i><b id="crumb">Overview</b></div>
+        <div class="top-actions">
+          <label class="global-search"><span>⌕</span><input id="globalSearch" placeholder="Search anything..."><kbd>⌘ K</kbd></label>
+          <button class="icon-btn" id="themeBtn" title="Toggle theme">☼</button>
+          <button class="icon-btn notification-btn" id="notificationBtn" title="Notifications">♧<i></i></button>
+          <div class="top-avatar">AM</div>
+        </div>
+      </header>
+
+      <section class="page active" id="page-overview">
+        <div class="page-heading"><div><div class="eyebrow">TUESDAY, DECEMBER 8, 2026</div><h1>Good morning, Alex <span class="wave">✦</span></h1><p>Here's what's happening with your business today.</p></div><div class="heading-actions"><button class="btn btn-secondary" id="exportBtn">↓ Export</button><button class="btn btn-primary" id="quickAddBtn">＋ Add customer</button></div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total revenue</span><span class="stat-icon purple">↗</span></div><div class="stat-value" id="revenueValue">$48,294</div><div class="stat-foot"><span class="trend positive">↗ 12.8%</span><span>vs last month</span><div class="sparkline purple-line">▁▂▁▄▃▅▄▇▆█</div></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Total customers</span><span class="stat-icon blue">♙</span></div><div class="stat-value" id="customersValue">2,420</div><div class="stat-foot"><span class="trend positive">↗ 8.2%</span><span>vs last month</span><div class="sparkline blue-line">▁▂▃▂▄▅▄▆▇█</div></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Orders</span><span class="stat-icon orange">▤</span></div><div class="stat-value" id="ordersValue">1,284</div><div class="stat-foot"><span class="trend positive">↗ 4.6%</span><span>vs last month</span><div class="sparkline orange-line">▂▁▃▂▄▃▅▆▅█</div></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Conversion rate</span><span class="stat-icon green">％</span></div><div class="stat-value">3.62%</div><div class="stat-foot"><span class="trend negative">↘ 0.4%</span><span>vs last month</span><div class="sparkline green-line">▅▆▄▅▃▄▅▃▄▂</div></div></article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel revenue-panel"><div class="panel-heading"><div><h2>Revenue overview</h2><p>Track your revenue performance over time</p></div><select id="chartRange" class="select-control"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select></div><div class="chart-legend"><span><i class="legend-dot"></i> Revenue</span><strong id="chartTotal">$48,294.00</strong></div><div class="chart-wrap"><div class="y-labels"><span>$15k</span><span>$10k</span><span>$5k</span><span>$0</span></div><canvas id="revenueChart"></canvas></div><div class="chart-xlabels" id="chartLabels"><span>Nov 09</span><span>Nov 16</span><span>Nov 23</span><span>Nov 30</span><span>Dec 08</span></div></article>
+          <article class="panel source-panel"><div class="panel-heading"><div><h2>Traffic sources</h2><p>Where your visitors come from</p></div><button class="dots-btn">•••</button></div><div class="donut-wrap"><div class="donut"><div><strong>24.8k</strong><small>Visitors</small></div></div></div><div class="source-list"><div><span><i class="source-dot s-purple"></i> Direct</span><b>42.5%</b></div><div><span><i class="source-dot s-blue"></i> Organic search</span><b>28.3%</b></div><div><span><i class="source-dot s-orange"></i> Social media</span><b>18.7%</b></div><div><span><i class="source-dot s-gray"></i> Referral</span><b>10.5%</b></div></div></article>
+        </div>
+
+        <article class="panel table-panel"><div class="panel-heading table-heading"><div><h2>Recent customers</h2><p>A quick look at your latest customers</p></div><button class="text-btn" data-goto="customers">View all customers ↗</button></div><div class="table-scroll"><table><thead><tr><th>CUSTOMER</th><th>STATUS</th><th>JOINED</th><th>SPENT</th><th></th></tr></thead><tbody id="recentCustomers"></tbody></table></div></article>
+      </section>
+
+      <section class="page" id="page-analytics"><div class="page-heading"><div><div class="eyebrow">PERFORMANCE</div><h1>Analytics</h1><p>Understand how your business is performing.</p></div><button class="btn btn-secondary" id="analyticsExport">↓ Download report</button></div><div class="stats-grid compact-stats"><article class="stat-card"><div class="stat-top"><span>Sessions</span><span class="stat-icon purple">◎</span></div><div class="stat-value">86,420</div><div class="stat-foot"><span class="trend positive">↗ 18.4%</span><span>vs previous period</span></div></article><article class="stat-card"><div class="stat-top"><span>Bounce rate</span><span class="stat-icon orange">↘</span></div><div class="stat-value">32.8%</div><div class="stat-foot"><span class="trend positive">↘ 2.1%</span><span>vs previous period</span></div></article><article class="stat-card"><div class="stat-top"><span>Avg. order value</span><span class="stat-icon blue">$</span></div><div class="stat-value">$37.61</div><div class="stat-foot"><span class="trend positive">↗ 6.3%</span><span>vs previous period</span></div></article><article class="stat-card"><div class="stat-top"><span>Returning users</span><span class="stat-icon green">♧</span></div><div class="stat-value">38.2%</div><div class="stat-foot"><span class="trend positive">↗ 3.7%</span><span>vs previous period</span></div></article></div><article class="panel analytics-detail"><div class="panel-heading"><div><h2>Performance insights</h2><p>Highlights from your latest reporting period</p></div></div><div class="insight-grid"><div class="insight"><span class="insight-icon">↗</span><b>Revenue is growing</b><p>Your revenue is up 12.8% compared to the previous period. Your strongest day was Friday.</p></div><div class="insight"><span class="insight-icon blue">♙</span><b>Customer acquisition</b><p>Organic search brought in 28.3% of your visitors. Keep investing in useful content.</p></div><div class="insight"><span class="insight-icon orange">✦</span><b>Room to improve</b><p>Your conversion rate is 3.62%. Test clearer calls to action on your top landing pages.</p></div></div></article></section>
+
+      <section class="page" id="page-customers"><div class="page-heading"><div><div class="eyebrow">RELATIONSHIPS</div><h1>Customers</h1><p>Manage your customer base and keep track of activity.</p></div><button class="btn btn-primary" id="customerAddBtn">＋ Add customer</button></div><article class="panel table-panel"><div class="toolbar"><label class="table-search">⌕ <input id="customerSearch" placeholder="Search customers..."></label><select id="statusFilter" class="select-control"><option value="all">All statuses</option><option value="Active">Active</option><option value="Inactive">Inactive</option><option value="Pending">Pending</option></select><select id="sortCustomers" class="select-control"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="spent">Highest spent</option><option value="name">Name A–Z</option></select></div><div class="table-scroll"><table><thead><tr><th>CUSTOMER</th><th>STATUS</th><th>JOINED</th><th>SPENT</th><th>ACTIONS</th></tr></thead><tbody id="customersTable"></tbody></table></div><div class="table-footer"><span id="customerCountLabel">Showing 0 customers</span><div class="pagination"><button id="prevPage">←</button><span id="pageLabel">1 / 1</span><button id="nextPage">→</button></div></div></article></section>
+
+      <section class="page" id="page-orders"><div class="page-heading"><div><div class="eyebrow">SALES</div><h1>Orders</h1><p>Review recent transactions and order status.</p></div><button class="btn btn-secondary" id="ordersExport">↓ Export orders</button></div><article class="panel table-panel"><div class="toolbar"><label class="table-search">⌕ <input id="orderSearch" placeholder="Search order or customer..."></label><select id="orderFilter" class="select-control"><option value="all">All statuses</option><option>Completed</option><option>Processing</option><option>Refunded</option></select></div><div class="table-scroll"><table><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>DATE</th><th>AMOUNT</th><th>STATUS</th></tr></thead><tbody id="ordersTable"></tbody></table></div></article></section>
+
+      <section class="page" id="page-products"><div class="page-heading"><div><div class="eyebrow">CATALOGUE</div><h1>Products</h1><p>Keep your product catalogue organized.</p></div><button class="btn btn-primary" id="addProductBtn">＋ Add product</button></div><div class="product-grid" id="productGrid"></div></section>
+      <section class="page" id="page-reports"><div class="page-heading"><div><div class="eyebrow">BUSINESS INTELLIGENCE</div><h1>Reports</h1><p>Your business snapshots, ready when you are.</p></div></div><div class="report-grid"><div class="panel report-card"><span class="report-icon">▤</span><h3>Monthly revenue</h3><p>Revenue summary, growth and comparisons.</p><button class="text-btn" data-report="Monthly revenue">Generate report ↗</button></div><div class="panel report-card"><span class="report-icon blue">♙</span><h3>Customer activity</h3><p>New customers, retention and engagement.</p><button class="text-btn" data-report="Customer activity">Generate report ↗</button></div><div class="panel report-card"><span class="report-icon orange">▧</span><h3>Order summary</h3><p>Order volume, payment status and totals.</p><button class="text-btn" data-report="Order summary">Generate report ↗</button></div></div></section>
+      <section class="page" id="page-settings"><div class="page-heading"><div><div class="eyebrow">PREFERENCES</div><h1>Settings</h1><p>Customize your workspace experience.</p></div></div><article class="panel settings-panel"><div class="setting-row"><div><b>Appearance</b><p>Switch between light and dark themes.</p></div><button class="btn btn-secondary" id="settingsTheme">Toggle theme</button></div><div class="setting-row"><div><b>Workspace name</b><p>Studio North</p></div><button class="btn btn-secondary" id="renameWorkspace">Rename</button></div><div class="setting-row"><div><b>Local data</b><p>Your demo changes are saved in this browser.</p></div><button class="btn btn-danger" id="resetData">Reset demo data</button></div></article></section>
+
+      <footer class="footer"><span>© 2026 Nova Systems</span><span>Made for ambitious teams <b>✦</b></span></footer>
+    </main>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <div class="modal-backdrop" id="modalBackdrop"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div><div class="eyebrow">CUSTOMER MANAGEMENT</div><h2 id="modalTitle">Add customer</h2></div><button class="icon-btn" id="closeModal" aria-label="Close">✕</button></div><form id="customerForm"><input type="hidden" id="customerId"><label>Full name<input id="customerName" required maxlength="60" placeholder="e.g. Jordan Lee"></label><label>Email address<input id="customerEmail" type="email" required placeholder="jordan@example.com"></label><div class="form-row"><label>Status<select id="customerStatus"><option>Active</option><option>Pending</option><option>Inactive</option></select></label><label>Total spent ($)<input id="customerSpent" type="number" min="0" step="0.01" value="0" required></label></div><div class="modal-actions"><button type="button" class="btn btn-secondary" id="cancelModal">Cancel</button><button class="btn btn-primary" type="submit">Save customer</button></div></form></div></div>
+  <script src="app.js"></script>
+</body>
+</html>
